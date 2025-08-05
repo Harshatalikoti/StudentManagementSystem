@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            text-align: center;
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px #ccc;
+        }
+        h2 {
+            margin-bottom: 20px;
+        }
+        a {
+            display: inline-block;
+            margin: 10px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        a:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Welcome to Student Management System</h2>
+
+    <!-- Use Thymeleaf th:href so Spring knows how to map the URLs -->
+    <a th:href="@{/students}">📋 View Students</a>
+<a th:href="@{/students/add}">➕ Add Student</a>
+
+    <br/><br/>
+    <a th:href="@{/logout}" style="background:#dc3545;">🚪 Logout</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Student List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f3;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+        }
+        .top-link {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        a.button {
+            padding: 10px 20px;
+            text-decoration: none;
+            background: #28a745;
+            color: white;
+            border-radius: 5px;
+            margin: 0 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+        a.edit {
+            background: #007bff;
+        }
+        a.delete {
+            background: #dc3545;
+        }
+        .alert {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border: 1px solid #f5c6cb;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Student List</h2>
+
+    <!-- 🔔 Flash Message -->
+    <div class="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <!-- 🔗 Navigation -->
+    <div class="top-link">
+        <a class="button" th:href="@{/students/add}">➕ Add Student</a>
+        <a class="button" th:href="@{/home}">🏠 Home</a>
+    </div>
+
+    <!-- 📄 Student Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Course</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="student : ${students}">
+                <td th:text="${student.id}"></td>
+                <td th:text="${student.name}"></td>
+                <td th:text="${student.department}"></td>
+                <td th:text="${student.course}"></td>
+                <td th:text="${student.email}"></td>
+                <td>
+                    <div sec:authorize="hasRole('ADMIN')">
+                        <a th:href="@{'/students/edit/' + ${student.id}}" class="button edit">Edit</a>
+                        <a th:href="@{'/students/delete/' + ${student.id}}" class="button delete" onclick="return confirm('Are you sure?');">Delete</a>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Flash message auto-hide -->
+    <script>
+        setTimeout(() => {
+            const alertBox = document.querySelector('.alert');
+            if (alertBox) alertBox.style.display = 'none';
+        }, 3000);
+    </script>
+
+</body>
+</html>
